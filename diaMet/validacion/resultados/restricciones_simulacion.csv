@@ -1,0 +1,4 @@
+rxns,lb,ub,razon
+EX_glc_D[e],-1.0,-1.0,captacion de glucosa fija = 1 (unidad de referencia; todo flujo queda por glucosa)
+EX_lac_L[e],0.0,0.1,celula beta libera poco lactato (LDHA y MCT1 prohibidos): <= 10 % del carbono de la glucosa
+EX_inshex[e],0.0005,0.05,secrecion de insulina (ya en la bibliomica)

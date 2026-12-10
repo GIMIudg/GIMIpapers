@@ -25,7 +25,7 @@ global CBTDIR
 projectDir = uigetdir(pwd, 'Selecciona la carpeta MCBCI_DiaMED');
 if isequal(projectDir, 0), error('No se selecciono la carpeta del proyecto.'), end
 
-bibliomicFile     = fullfile(projectDir, 'datos', 'bibliomicData_pancreas.xlsx');
+bibliomicFile     = fullfile(projectDir, 'datos', 'bibliomicData_pancreas_v2.xlsx');
 transcriptomicDir = fullfile(projectDir, 'resultados', 'transcriptomicData');
 outputDir         = fullfile(projectDir, 'resultados', 'modeloConsenso');
 if ~exist(outputDir, 'dir'), mkdir(outputDir); end

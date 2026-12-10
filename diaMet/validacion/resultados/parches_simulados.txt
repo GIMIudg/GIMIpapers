@@ -1,0 +1,2 @@
+agregar EX_arg_L[e] (intercambio de arginina; M199 contiene arginina)
+cerrar PEPCK (solo PCK1, gen prohibido en celula beta)

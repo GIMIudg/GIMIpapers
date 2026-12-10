@@ -1,0 +1,33 @@
+prueba,descripcion,valor,esperado,estado,nota
+B1 (original),ATP sin nutrientes (todas las captaciones cerradas),200.0,0,FALLA,
+B2 (original),"Cofactores (NADH, NADPH, FADH2, GTP, acetil-CoA) sin nutrientes",GTP citosolico=200.00; acetil-CoA mitocondrial=142.86,ninguno,FALLA,
+B3 (original),Metabolitos que se pueden secretar sin ningun nutriente,1,0,FALLA,EX_ppi[e]
+A1,Reacciones criticas de celula beta presentes,20/20,todas,PASA,
+A2,Reacciones internas con desbalance elemental o de carga,102 de 3870 (2.6 %),< 5 %,PASA,"heredadas de Recon3D (sulfatacion/PAPS, lipidos genericos)"
+A3,Reacciones catalizadas solo por genes curados como inactivos,1,0,FALLA,PEPCK
+B1,ATP sin nutrientes (todas las captaciones cerradas),0.0,0,PASA,
+B2,"Cofactores (NADH, NADPH, FADH2, GTP, acetil-CoA) sin nutrientes",ninguno,ninguno,PASA,
+B3,Metabolitos que se pueden secretar sin ningun nutriente,0,0,PASA,
+C1,ATP maximo por glucosa con O2,26.0,26-32,PASA,ATP sintasa con 4 H+/ATP; lanzadera de glicerol-P baja el rendimiento
+C2,ATP maximo por glucosa sin O2,2.29,~2,PASA,
+C3,ATP maximo por palmitato con O2,89.0,80-106,PASA,
+C4,"ATP maximo crece con la glucosa (pendiente, R2)","26.00 ATP/glc, R2=1.0000","pendiente = C1, R2 ~ 1",PASA,
+D1 (sin parches),Secrecion de insulina factible en medio tipo M199 (max),NO factible,>= 0.0005,FALLA,
+D2 (sin parches),Quitar un esencial de la insulina impide secretarla; Met/Trp no,his_L:imposible; ile_L:imposible; leu_L:imposible; lys_L:imposible; phe_L:imposible; thr_L:imposible; val_L:imposible; met_L:imposible; trp_L:imposible,esenciales de insulina: imposible; Met/Trp: posible,FALLA,
+D3 (sin parches),Lactato maximo liberado por glucosa (fraccion del carbono),nan lac/glc (nan %); con ATP>=90%: nan,< 0.2 lac/glc (< 10 %),FALLA,beta-celula: LDHA y MCT1 son genes prohibidos
+D4 (sin parches),"Piruvato carboxilasa con glucosa = 1 [min, max]; con ATP>=90%",PC nan-nan; PC(ATP>=90%) nan-nan,max > 0.3 (PC ~ 40-50 % del piruvato en beta),FALLA,
+D5 (sin parches),"Enzima malica citosolica (ciclo piruvato-malato) [min, max]",ME2 nan-nan,max > 0,FALLA,
+D6 (sin parches),"Lanzadera de glicerol-fosfato (G3PD2m) [min, max]",nan-nan,max > 0,FALLA,
+D7 (sin parches),ATP con glucosa=1 sin glucocinasa (HEX4=0) / con HEX4,nan / nan,debe caer mucho (GCK es el sensor),AVISO,"limitacion de FBA: GCK y las hexocinasas I-III catalizan las mismas reacciones (HEX1, HEX4, r0354, r0355); la seleccion por afinidad (Km) no es estequiometrica"
+D8 (sin parches),"Knockout de genes clave (glucosa=1, insulina >= 0.0005)","INS: 1 rxns, infactible; GCK: 0 rxns, infactible; PC: 1 rxns, infactible; MPC1: 2 rxns, infactible; PDHA1: 0 rxns, infactible",INS: infactible; resto: ATP menor o igual,AVISO,interpretar a mano
+A3 (con parches),Reacciones catalizadas solo por genes curados como inactivos,0,0,PASA,
+D1 (con parches),Secrecion de insulina factible en medio tipo M199 (max),0.0007,>= 0.0005,PASA,
+D2 (con parches),Quitar un esencial de la insulina impide secretarla; Met/Trp no,his_L:imposible; ile_L:imposible; leu_L:imposible; lys_L:imposible; phe_L:imposible; thr_L:imposible; val_L:imposible; met_L:posible; trp_L:posible,esenciales de insulina: imposible; Met/Trp: posible,PASA,
+D3 (con parches),Lactato maximo liberado por glucosa (fraccion del carbono),2.54 lac/glc (127 %); con ATP>=90%: 0.29,< 0.2 lac/glc (< 10 %),FALLA,beta-celula: LDHA y MCT1 son genes prohibidos
+D4 (con parches),"Piruvato carboxilasa con glucosa = 1 [min, max]; con ATP>=90%",PC 0.00-43.61; PC(ATP>=90%) 0.00-4.39,max > 0.3 (PC ~ 40-50 % del piruvato en beta),PASA,
+D5 (con parches),"Enzima malica citosolica (ciclo piruvato-malato) [min, max]",ME2 0.00-35.00,max > 0,PASA,
+D6 (con parches),"Lanzadera de glicerol-fosfato (G3PD2m) [min, max]",0.00-16.83,max > 0,PASA,
+D7 (con parches),ATP con glucosa=1 sin glucocinasa (HEX4=0) / con HEX4,35.12 / 35.12,debe caer mucho (GCK es el sensor),AVISO,"limitacion de FBA: GCK y las hexocinasas I-III catalizan las mismas reacciones (HEX1, HEX4, r0354, r0355); la seleccion por afinidad (Km) no es estequiometrica"
+D8 (con parches),"Knockout de genes clave (glucosa=1, insulina >= 0.0005)","INS: 1 rxns, infactible; GCK: 0 rxns, ATP=35.12; PC: 1 rxns, ATP=35.12; MPC1: 2 rxns, ATP=32.89; PDHA1: 0 rxns, ATP=35.12",INS: infactible; resto: ATP menor o igual,AVISO,interpretar a mano
+F1,Escenario final (M199 + glucosa=1 + lactato<=0.1 + insulina): factible y rangos,ATP max=35.12; EX_lac_L[e] 0.000-0.100; PCm 0.000-43.610; PDHm 0.000-2.674; G3PD2m 0.000-16.829; EX_inshex[e] 0.001-0.001,factible; lactato <= 0.1; PC y PDH con flujo posible,PASA,
+E1,Reacciones bloqueadas en medio tipo M199,932 de 4574 (20.4 %),< 20 %,AVISO,1230 s

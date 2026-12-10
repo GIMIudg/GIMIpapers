@@ -1,0 +1,2 @@
+rxns,lb,ub,lb_antes,ub_antes,razon,ATP_libre_antes,formula
+DCMPtm,0.0,1000.0,-1000.0,1000.0,ciclo que genera ATP sin nutrientes; direccion termodinamicamente imposible (Recon3D),200.0,1 dcmp[m] -> 1 dcmp[c]
