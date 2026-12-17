@@ -228,3 +228,64 @@ def reacciones_dependientes(mo, genes_off):
             if not evaluar_regla(regla, genes_off):
                 out.append(mo.rxns[j])
     return out
+
+
+# ----------------------------------------------------------------- expresion por reaccion
+def _tokens(regla):
+    return re.findall(r'\(|\)|and|or|[^\s()]+', regla)
+
+
+def _eval_gpr(tokens, val):
+    """Evalua una regla GPR: AND = min, OR = max (como mapExpressionToReactions)."""
+    pos = [0]
+
+    def expr():
+        vals = [term()]
+        while pos[0] < len(tokens) and tokens[pos[0]] == 'or':
+            pos[0] += 1
+            vals.append(term())
+        vals = [x for x in vals if x is not None]
+        return max(vals) if vals else None
+
+    def term():
+        vals = [factor()]
+        while pos[0] < len(tokens) and tokens[pos[0]] == 'and':
+            pos[0] += 1
+            vals.append(factor())
+        vals = [x for x in vals if x is not None]
+        return min(vals) if vals else None
+
+    def factor():
+        t = tokens[pos[0]]
+        pos[0] += 1
+        if t == '(':
+            x = expr()
+            pos[0] += 1  # ')'
+            return x
+        return val.get(t.split('.')[0])
+
+    return expr()
+
+
+def mapear_expresion(mo, gen_valor):
+    """Expresion por reaccion a partir de {Entrez: valor}; NaN si la reaccion no tiene dato."""
+    out = np.full(len(mo.rxns), np.nan)
+    for j, regla in enumerate(mo.grRules):
+        if regla:
+            try:
+                x = _eval_gpr(_tokens(regla), gen_valor)
+            except Exception:
+                x = None
+            if x is not None:
+                out[j] = x
+    return out
+
+
+def pesos_german(expr, sconsistente):
+    """Penalizacion de german.m: -(log e - max log e); sin dato -> media; intercambios -> 0."""
+    e = np.array(expr, float).copy()
+    e[e <= 0] = np.nan
+    pen = -(np.log(e) - np.nanmax(np.log(e)))
+    pen[np.isnan(pen)] = np.nanmean(pen)
+    pen[~sconsistente] = 0
+    return pen + 1e-6

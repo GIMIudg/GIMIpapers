@@ -1,0 +1,17 @@
+prueba,descripcion,valor,esperado,estado,nota
+F1,"Weighted1normGE: muestras resueltas, max|Sv|, violacion de limites",129/129; 3.3e-14; 1.3e-14,todas; <1e-5; <1e-5,PASA,
+F1,"Weighted2normGE: muestras resueltas, max|Sv|, violacion de limites",129/129; 2.6e-11; 3.3e-12,todas; <1e-5; <1e-5,PASA,
+F1,"unWeighted1norm: muestras resueltas, max|Sv|, violacion de limites",129/129; 1.3e-14; 0.0e+00,todas; <1e-5; <1e-5,PASA,
+F1,"unWeighted2norm: muestras resueltas, max|Sv|, violacion de limites",129/129; 1.5e-11; 5.3e-13,todas; <1e-5; <1e-5,PASA,
+F2,unWeighted1norm: variacion maxima entre muestras (control nulo),3.57e-15,~0,PASA,sin pesos la expresion no entra: todas iguales
+F2,unWeighted2norm: variacion maxima entre muestras (control nulo),1.34e-15,~0,PASA,sin pesos la expresion no entra: todas iguales
+F3,Weighted1normGE: reacciones cuyo flujo cambia entre muestras,185 de 4421,> 0 (cientos),PASA,
+F3,Weighted2normGE: reacciones cuyo flujo cambia entre muestras,1101 de 4421,> 0 (cientos),PASA,
+F4,Weighted1normGE: Spearman expresion vs |flujo| por reaccion (mediana; % > 0),0.14; 72 % de 148,mediana > 0,PASA,
+F4,Weighted2normGE: Spearman expresion vs |flujo| por reaccion (mediana; % > 0),0.18; 62 % de 833,mediana > 0,PASA,
+F5,Concordancia Weighted1normGE vs Weighted2normGE: dentro de muestra (mediana); entre muestras (distancias),0.24; 0.19,> 0.5,AVISO,
+F6,Weighted1normGE: reacciones distintas T2D vs ND (FDR<0.05) vs 200 permutaciones,"0 (nulo: mediana 0, p=1.000)",mas que el nulo,AVISO,84 muestras; 154 reacciones variables
+F6,Weighted2normGE: reacciones distintas T2D vs ND (FDR<0.05) vs 200 permutaciones,"0 (nulo: mediana 0, p=1.000)",mas que el nulo,AVISO,84 muestras; 1086 reacciones variables
+F7,Estres pareado por ruta (log2 tratado/control del mismo donador y dia),249 comparaciones,descriptivo,INFO,ver estres_pareado_resumen.csv
+F8,Weighted1normGE: AUC T2D vs ND (expresion: 0.86),0.56 +/- 0.04,>= 0.7 y cerca de la expresion,AVISO,154 reacciones variables
+F8,Weighted2normGE: AUC T2D vs ND (expresion: 0.86),0.78 +/- 0.04,>= 0.7 y cerca de la expresion,PASA,1086 reacciones variables

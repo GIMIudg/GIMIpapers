@@ -1,0 +1,9 @@
+datos,muestras,variables,FDR_005,FDR_020,AUC_media,AUC_sd
+"expresion, todos los genes (TPM>1)",84,12535,0,7,0.87,0.023
+expresion por reaccion (modelo),84,2551,7,7,0.857,0.019
+"flujo Weighted1normGE, ATP 0%",84,146,0,0,0.7,0.039
+"flujo Weighted2normGE, ATP 0%",82,1167,0,0,0.804,0.025
+"flujo Weighted1normGE, ATP 50%",84,154,0,0,0.563,0.036
+"flujo Weighted2normGE, ATP 50%",84,1086,0,2,0.78,0.039
+"flujo Weighted1normGE, ATP 80%",84,272,0,0,0.663,0.028
+"flujo Weighted2normGE, ATP 80%",84,1159,0,0,0.713,0.029

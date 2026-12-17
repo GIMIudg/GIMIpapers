@@ -1,44 +1,67 @@
-function model = aplicarRestriccionesSimulacion(model, carpetaValidacion)
-% aplicarRestriccionesSimulacion  Aplica el medio M199 y las restricciones de simulacion
-% definidas en la validacion del modelo consenso (diaMet/validacion/).
+function [model, atpMax] = aplicarRestriccionesSimulacion(model, carpetaValidacion, fraccionATP)
+% aplicarRestriccionesSimulacion  Medio M199, secrecion cerrada, restricciones de simulacion
+% y (opcional) demanda de ATP, tal como se definieron en la validacion del modelo consenso.
 %
-%   model = aplicarRestriccionesSimulacion(model, carpetaValidacion)
+%   [model, atpMax] = aplicarRestriccionesSimulacion(model, carpetaValidacion)
+%   [model, atpMax] = aplicarRestriccionesSimulacion(model, carpetaValidacion, fraccionATP)
 %
-% carpetaValidacion debe contener:
-%   medio_M199.csv               columnas rxns, maxUptake (captacion maxima, relativa a glucosa = 1)
-%   restricciones_simulacion.csv columnas rxns, lb, ub, razon
+% carpetaValidacion (diaMet/validacion/resultados_final) debe contener:
+%   medio_M199.csv               rxns, maxUptake   (captacion maxima, relativa a glucosa = 1)
+%   restricciones_simulacion.csv rxns, lb, ub      (glucosa = -1, lactato <= 0.1, insulina)
+%   secrecion_permitida.csv      rxns              (unicos intercambios que pueden secretar)
+% fraccionATP (0-1, opcional): fija la demanda de ATP (DM_atp_c_) en esa fraccion del ATP
+%   maximo posible con glucosa = 1. Sin ella (o 0) no hay demanda de ATP.
 %
-% Que hace:
-%   1. Cierra la captacion de TODOS los intercambios (lb = 0), dejando abierta la secrecion.
-%   2. Abre solo los componentes del medio M199 (lb = -maxUptake).
-%   3. Aplica las restricciones de simulacion: glucosa = 1, lactato <= 0.1, insulina.
-% Usar en flujos_consenso.m justo despues de cargar el modelo consenso y ANTES de la
-% norma 2 ponderada de cada muestra.
+% Por que la secrecion cerrada: sin ella, la norma minima NO oxida la glucosa; la convierte
+% en D-lactato (via metilglioxal) y otros productos que salen sin tope, y deja PDH, ciclo de
+% Krebs y ATP sintasa en cero (prototipo en Python, 17-dic-2026).
 
-medio = readtable(fullfile(carpetaValidacion, 'medio_M199.csv'), 'TextType', 'string');
-restr = readtable(fullfile(carpetaValidacion, 'restricciones_simulacion.csv'), 'TextType', 'string');
+if nargin < 3, fraccionATP = 0; end
+medio  = readtable(fullfile(carpetaValidacion, 'medio_M199.csv'), 'TextType', 'string');
+restr  = readtable(fullfile(carpetaValidacion, 'restricciones_simulacion.csv'), 'TextType', 'string');
+secret = readtable(fullfile(carpetaValidacion, 'secrecion_permitida.csv'), 'TextType', 'string');
+
+% 0. Demanda de ATP citosolico (no existe en el modelo consenso)
+if ~ismember('DM_atp_c_', model.rxns)
+    model = addReaction(model, 'DM_atp_c_', 'reactionFormula', 'atp[c] + h2o[c] -> adp[c] + pi[c] + h[c]', ...
+        'lowerBound', 0, 'upperBound', 1000, 'printLevel', 0);
+    nR = numel(model.rxns);
+    % addReaction no siempre extiende los campos propios de XomicsToModel
+    if numel(model.SConsistentRxnBool) < nR, model.SConsistentRxnBool(nR, 1) = true; end
+    model.SConsistentRxnBool(nR) = true;
+    if isfield(model, 'expressionRxns') && numel(model.expressionRxns) < nR
+        model.expressionRxns(nR, 1) = NaN;
+    end
+end
 
 % 1. Intercambios: reacciones con un solo metabolito
 esIntercambio = full(sum(model.S ~= 0, 1))' == 1;
-model.lb(esIntercambio & model.lb < 0) = 0;
+esIntercambio(strcmp(model.rxns, 'DM_atp_c_')) = false;
 
-% 2. Medio
+% 2. Captacion: solo el medio M199
+model.lb(esIntercambio & model.lb < 0) = 0;
 [ok, loc] = ismember(medio.rxns, model.rxns);
 model.lb(loc(ok)) = -abs(medio.maxUptake(ok));
-if any(~ok)
-    fprintf('Componentes del medio sin intercambio en el modelo (se ignoran): %s\n', strjoin(medio.rxns(~ok), ', '));
-end
 
-% 3. Restricciones de simulacion
+% 3. Secrecion: solo los productos permitidos
+permitida = ismember(model.rxns, secret.rxns);
+model.ub(esIntercambio & ~permitida & model.ub > 0) = 0;
+
+% 4. Restricciones de simulacion (glucosa, lactato, insulina)
 [ok, loc] = ismember(restr.rxns, model.rxns);
 model.lb(loc(ok)) = restr.lb(ok);
 model.ub(loc(ok)) = restr.ub(ok);
 if any(~ok)
-    warning('Restricciones sobre reacciones que no existen en el modelo: %s', strjoin(restr.rxns(~ok), ', '));
+    warning('Restricciones sobre reacciones que no existen: %s', strjoin(restr.rxns(~ok), ', '));
 end
 
-sol = optimizeCbModel(changeObjective(model, model.rxns{1}, 0));
+% 5. Demanda de ATP como fraccion del maximo
+m = changeObjective(model, 'DM_atp_c_');
+sol = optimizeCbModel(m, 'max');
 if sol.stat ~= 1
-    warning('El modelo NO es factible con el medio y las restricciones de simulacion.');
+    error('El modelo NO es factible con el medio y las restricciones de simulacion.');
 end
+atpMax = sol.f;
+model.lb(strcmp(model.rxns, 'DM_atp_c_')) = fraccionATP * atpMax;
+model.c(:) = 0;
 end

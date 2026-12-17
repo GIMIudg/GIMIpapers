@@ -1,0 +1,13 @@
+rxns,razon
+EX_co2[e],"unica salida permitida: productos finales de oxidacion, nitrogeno, lactato (con tope), insulina y peptido C"
+EX_hco3[e],"unica salida permitida: productos finales de oxidacion, nitrogeno, lactato (con tope), insulina y peptido C"
+EX_h2o[e],"unica salida permitida: productos finales de oxidacion, nitrogeno, lactato (con tope), insulina y peptido C"
+EX_h[e],"unica salida permitida: productos finales de oxidacion, nitrogeno, lactato (con tope), insulina y peptido C"
+EX_nh4[e],"unica salida permitida: productos finales de oxidacion, nitrogeno, lactato (con tope), insulina y peptido C"
+EX_urea[e],"unica salida permitida: productos finales de oxidacion, nitrogeno, lactato (con tope), insulina y peptido C"
+EX_lac_L[e],"unica salida permitida: productos finales de oxidacion, nitrogeno, lactato (con tope), insulina y peptido C"
+EX_inshex[e],"unica salida permitida: productos finales de oxidacion, nitrogeno, lactato (con tope), insulina y peptido C"
+EX_cpeptide[e],"unica salida permitida: productos finales de oxidacion, nitrogeno, lactato (con tope), insulina y peptido C"
+EX_pi[e],"unica salida permitida: productos finales de oxidacion, nitrogeno, lactato (con tope), insulina y peptido C"
+EX_so4[e],"unica salida permitida: productos finales de oxidacion, nitrogeno, lactato (con tope), insulina y peptido C"
+EX_o2[e],"unica salida permitida: productos finales de oxidacion, nitrogeno, lactato (con tope), insulina y peptido C"

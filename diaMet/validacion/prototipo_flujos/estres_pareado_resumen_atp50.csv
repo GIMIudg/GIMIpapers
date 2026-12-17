@@ -1,0 +1,73 @@
+objetivo,tratamiento,dia,ruta,median,count
+Weighted1normGE,G,D4,Ciclo de Krebs,-0.0004786963613491344,4
+Weighted1normGE,G,D4,Fosforilacion oxidativa,0.0003791403316980665,4
+Weighted1normGE,G,D4,Glucolisis,0.0009623682208157998,4
+Weighted1normGE,G,D4,Sintesis de acidos grasos,-0.008946118329060764,4
+Weighted1normGE,G,D4,Transporte mitocondrial,0.00014517263385672324,4
+Weighted1normGE,G,D8,Ciclo de Krebs,-0.004452468810519545,2
+Weighted1normGE,G,D8,Fosforilacion oxidativa,0.0010846048503709096,2
+Weighted1normGE,G,D8,Glucolisis,-0.0009653504463587469,2
+Weighted1normGE,G,D8,Sintesis de acidos grasos,-0.07404435416956412,2
+Weighted1normGE,G,D8,Transporte mitocondrial,0.0019223308605899468,2
+Weighted1normGE,P,D4,Ciclo de Krebs,3.2034265038149143e-15,5
+Weighted1normGE,P,D4,Fosforilacion oxidativa,-3.203426503814918e-16,5
+Weighted1normGE,P,D4,Glucolisis,-3.203426503814918e-16,5
+Weighted1normGE,P,D4,Sintesis de acidos grasos,1.0891650112970679e-14,5
+Weighted1normGE,P,D4,Transporte mitocondrial,-3.203426503814918e-16,5
+Weighted1normGE,P,D8,Ciclo de Krebs,0.1547762007176884,4
+Weighted1normGE,P,D8,Fosforilacion oxidativa,0.006052029912091743,4
+Weighted1normGE,P,D8,Glucolisis,-0.08047961322525757,4
+Weighted1normGE,P,D8,Sintesis de acidos grasos,-0.09997240862654717,3
+Weighted1normGE,P,D8,Transporte mitocondrial,0.012795253832228438,4
+Weighted1normGE,P+G,D4,Ciclo de Krebs,-1.6017132519074597e-15,3
+Weighted1normGE,P+G,D4,Fosforilacion oxidativa,0.0024841241435197654,3
+Weighted1normGE,P+G,D4,Glucolisis,0.05765523898030208,3
+Weighted1normGE,P+G,D4,Sintesis de acidos grasos,-0.017745016851282908,3
+Weighted1normGE,P+G,D4,Transporte mitocondrial,-0.0019291293646979367,3
+Weighted1normGE,P+G,D8,Ciclo de Krebs,0.000957392722698119,3
+Weighted1normGE,P+G,D8,Fosforilacion oxidativa,0.00252031605255489,3
+Weighted1normGE,P+G,D8,Glucolisis,0.0006714979881246047,3
+Weighted1normGE,P+G,D8,Sintesis de acidos grasos,-0.014677183744710397,1
+Weighted1normGE,P+G,D8,Transporte mitocondrial,-0.001966231894052299,3
+Weighted2normGE,G,D4,Ciclo de Krebs,-0.014942099521400251,4
+Weighted2normGE,G,D4,Fosforilacion oxidativa,0.06989697922609325,4
+Weighted2normGE,G,D4,Glucolisis,0.006599631992417903,4
+Weighted2normGE,G,D4,Oxidacion de acidos grasos,-0.08346673422367215,4
+Weighted2normGE,G,D4,Sintesis de acidos grasos,-0.11334467606942727,4
+Weighted2normGE,G,D4,Transporte mitocondrial,-0.03631243922248438,4
+Weighted2normGE,G,D4,Via de las pentosas,0.9033549894239882,4
+Weighted2normGE,G,D8,Ciclo de Krebs,-0.018733186644482938,2
+Weighted2normGE,G,D8,Fosforilacion oxidativa,0.0008417631846235002,2
+Weighted2normGE,G,D8,Glucolisis,0.0012127323424409567,2
+Weighted2normGE,G,D8,Oxidacion de acidos grasos,-0.039894476231988496,2
+Weighted2normGE,G,D8,Sintesis de acidos grasos,-0.040275415023604585,2
+Weighted2normGE,G,D8,Transporte mitocondrial,-0.0017465718521926014,2
+Weighted2normGE,G,D8,Via de las pentosas,-0.0005952623878386406,2
+Weighted2normGE,P,D4,Ciclo de Krebs,0.03656571839042977,5
+Weighted2normGE,P,D4,Fosforilacion oxidativa,0.0015798332596365363,5
+Weighted2normGE,P,D4,Glucolisis,-0.014515171899495725,5
+Weighted2normGE,P,D4,Oxidacion de acidos grasos,0.04846016864157388,5
+Weighted2normGE,P,D4,Sintesis de acidos grasos,0.07938022029151892,5
+Weighted2normGE,P,D4,Transporte mitocondrial,0.0047801204022676815,5
+Weighted2normGE,P,D4,Via de las pentosas,-0.011846586860930855,5
+Weighted2normGE,P,D8,Ciclo de Krebs,0.05128012016617861,4
+Weighted2normGE,P,D8,Fosforilacion oxidativa,-0.07446594823261725,4
+Weighted2normGE,P,D8,Glucolisis,-0.01789231036188797,4
+Weighted2normGE,P,D8,Oxidacion de acidos grasos,0.19580455372416236,4
+Weighted2normGE,P,D8,Sintesis de acidos grasos,0.13886553197587195,4
+Weighted2normGE,P,D8,Transporte mitocondrial,0.05516757331134602,4
+Weighted2normGE,P,D8,Via de las pentosas,-0.9961513764873279,4
+Weighted2normGE,P+G,D4,Ciclo de Krebs,0.1106433789983815,3
+Weighted2normGE,P+G,D4,Fosforilacion oxidativa,0.007659185444027928,3
+Weighted2normGE,P+G,D4,Glucolisis,0.00332858825565086,3
+Weighted2normGE,P+G,D4,Oxidacion de acidos grasos,0.28830652130100654,3
+Weighted2normGE,P+G,D4,Sintesis de acidos grasos,0.014944665725402085,3
+Weighted2normGE,P+G,D4,Transporte mitocondrial,0.02835600369874166,3
+Weighted2normGE,P+G,D4,Via de las pentosas,-0.02652177509163404,3
+Weighted2normGE,P+G,D8,Ciclo de Krebs,0.007033800237311315,3
+Weighted2normGE,P+G,D8,Fosforilacion oxidativa,0.014255604946682472,3
+Weighted2normGE,P+G,D8,Glucolisis,-0.004045842160502711,3
+Weighted2normGE,P+G,D8,Oxidacion de acidos grasos,0.20426259092437554,3
+Weighted2normGE,P+G,D8,Sintesis de acidos grasos,0.09950550135798708,3
+Weighted2normGE,P+G,D8,Transporte mitocondrial,0.02547520757805489,3
+Weighted2normGE,P+G,D8,Via de las pentosas,0.057780807706137444,3

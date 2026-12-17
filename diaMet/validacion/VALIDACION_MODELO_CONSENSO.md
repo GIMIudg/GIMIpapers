@@ -172,3 +172,27 @@ Con los dos intercambios simulados, D2 pasa: sin Met o Trp la insulina sigue sie
 **Corrección definitiva.** Es la tercera vez que XomicsToModel elimina un intercambio del medio: arginina, palmitato, y ahora cisteína y glicina. Por eso se agregaron a `activeReactions` los **50 intercambios del medio M199** de una vez (tipo `Culture medium (M199)`). El script ahora simula cualquier intercambio del medio faltante y lo reporta en `parches_simulados.txt`.
 
 **Criterio para cerrar:** regenerar una vez más y verificar que `parches_simulados.txt` salga vacío y que D2 pase sin parches.
+
+## Modelo consenso FINAL (17-dic-2026): APROBADO
+
+Generado con la bibliómica v2, que incluye los 50 intercambios del medio M199. Tiene 4420 reacciones, 2711 metabolitos y 1778 genes. Resultados en `validacion/resultados_final/`.
+
+**Sin ningún parche y sin restricciones nuevas** (`parches_simulados.txt` y `restricciones_propuestas.csv` vacíos), pasa todo el criterio de aceptación:
+- B1–B3: nada gratis.
+- A1–A3: incluye las 22 reacciones críticas.
+- C1: 26.4 ATP por glucosa con O₂.
+- C2: 2.86 ATP por glucosa sin O₂.
+- C3: 88.8 ATP por palmitato.
+- C4: lineal.
+- D1: insulina factible.
+- D2: los 7 esenciales de la insulina son necesarios; Met y Trp son dispensables.
+- D4–D6: PC, enzima málica y lanzadera de glicerol-P con flujo posible.
+- F1: escenario final (M199 + glucosa = 1 + lactato ≤ 0.1 + insulina) factible, con ATP 35.13.
+
+**Pendientes documentados, sin acción:**
+- **D3, lactato:** se controla con la restricción de simulación.
+- **D7, glucocinasa:** limitación de FBA.
+- **D8, knockouts:** con aminoácidos en el medio no cambian el ATP máximo.
+- **E1, reacciones bloqueadas:** 919 de 4420 (20.8 %); son esteroides, xenobióticos y glicolípidos sin sustrato en el medio.
+
+Este es el modelo para calcular los flujos por muestra.
