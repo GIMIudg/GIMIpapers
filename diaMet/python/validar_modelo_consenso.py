@@ -91,7 +91,7 @@ def pruebas_A(mo, bibliomica):
     out = []
     criticas = ['EX_glc_D[e]', 'GLCt1r', 'HEX4', 'PGI', 'PFK', 'GAPD', 'PGK', 'PYK', 'PYRt2mMPC',
                 'PDHm', 'PCm', 'CSm', 'AKGDm', 'G3PD2m', 'EX_o2[e]', 'ATPS4minew', 'r1492',
-                'INSsyn', 'INSHEXg', 'EX_inshex[e]']
+                'INSsyn', 'INSHEXg', 'EX_inshex[e]', 'EX_hdca[e]', 'EX_arg_L[e]']
     faltan = [r for r in criticas if r not in mo.ri]
     out.append(resultado('A1', 'Reacciones criticas de celula beta presentes',
                          f'{len(criticas) - len(faltan)}/{len(criticas)}', 'todas',
@@ -316,6 +316,13 @@ def aplicar_parches(mo):
         mo.agregar_reaccion('EX_arg_L[e]', {'arg_L[e]': -1}, lb=-1000, ub=1000)
         mo.exch[-1] = True
         hechos.append('agregar EX_arg_L[e] (intercambio de arginina; M199 contiene arginina)')
+    # 1b) Cualquier componente del medio cuyo metabolito exista pero haya perdido su intercambio
+    for r in list(medio(mo, palmitato=1.0)) + [f'EX_{a}[e]' for a in AMINOACIDOS] + [f'EX_{x}[e]' for x in VITAMINAS_OTROS] + ['EX_hdca[e]']:
+        met = r[3:]
+        if r not in mo.ri and met in mo.mi:
+            mo.agregar_reaccion(r, {met: -1}, lb=-1000, ub=1000)
+            mo.exch[-1] = True
+            hechos.append(f'agregar {r} (componente del medio sin intercambio)')
     # 2) PEPCK citosolica: solo la cataliza PCK1, gen curado como inactivo en celula beta
     if 'PEPCK' in mo.ri and mo.ub[mo.ri['PEPCK']] > 0:
         mo.lb[mo.ri['PEPCK']] = mo.ub[mo.ri['PEPCK']] = 0

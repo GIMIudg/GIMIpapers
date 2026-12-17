@@ -104,6 +104,7 @@ Cuatro revisores leen los resultados: **Bioquímica** (termodinámica y balance)
 | rxns2constrain | `DCMPtm` | lb = 0, ub = 1000 | rompe el ciclo de ATP gratis (B1) |
 | activeReactions + essentialAA | `EX_arg_L[e]` | agregar | la insulina necesita arginina (D1) |
 | rxns2remove | `PEPCK` | quitar | solo la cataliza PCK1, gen prohibido (A3) |
+| activeReactions | `EX_hdca[e]` | agregar (10-dic) | se perdió al regenerar; sin él no se pueden simular P y P+G (C3) |
 | activeReactions | `EX_glc_D[e]`, `HEX4`, `EX_o2[e]`, `O2t`, `O2tm`, `EX_co2[e]`, `CO2t`, `CO2tm`, `HCO3Em` | agregar | antes las agregaba `modeloConsenso.m`; ahora la bibliómica es autosuficiente |
 
 **En la simulación de flujos** (`restricciones_simulacion.csv`, `medio_M199.csv`, aplicadas con `aplicarRestriccionesSimulacion.m`):
@@ -123,3 +124,51 @@ Referencias citadas en la bibliómica v2:
 - Rorsman P & Ashcroft FM, *Physiol Rev* 2018;98:117–214.
 - MacDonald MJ, *J Biol Chem* 1995;270:20051–20058.
 - Pullen TJ et al., *Islets* 2010;2:89–95.
+
+## Validación del modelo regenerado con la bibliómica v2 (10-dic-2026)
+
+El modelo regenerado tiene 4692 reacciones, 2869 metabolitos y 1784 genes. Resultados en `validacion/resultados_v2/`.
+
+**Ya pasan sin ningún parche:**
+- B1–B3: ATP, cofactores y metabolitos sin nutrientes = 0.
+- A3: no queda ninguna reacción catalizada solo por genes prohibidos.
+- C1: 26.4 ATP por glucosa con O₂.
+- C2: 2.86 ATP por glucosa sin O₂.
+- D1: secreción de insulina en M199 (0.0007).
+- D2: aminoácidos esenciales, con Met y Trp dispensables.
+- F1: escenario final (ATP 37.38; lactato 0–0.1).
+- `romper_ciclos_atp` no encontró ningún ciclo nuevo.
+
+**Falla nueva: C3, ATP por palmitato = 0.** El intercambio `EX_hdca[e]` se perdió al regenerar. La β-oxidación sí está: `C160CPT1`, `C160CPT2`, `FAOXC16080m`. Simulando el intercambio en Python:
+- el palmitato da 89.6 ATP;
+- no aparece ATP gratis;
+- el escenario M199 + palmitato 0.1 es factible (ATP 46.34).
+
+Se agregó `EX_hdca[e]` a `activeReactions` de la v2 y a las reacciones críticas de A1. **Hay que regenerar una vez más.**
+
+**Sigue igual:**
+- D3: el lactato se controla con la restricción de simulación.
+- D7: limitación de FBA, documentada.
+- D8: el knockout de MPC1 ya no baja el ATP (37.38 en todos). Con aminoácidos en el medio hay rutas alternas de carbono a la mitocondria. No cambia el uso del modelo.
+- `HCO3Em` no quedó en el modelo aunque está en el núcleo, pero PC sigue teniendo flujo posible (D4: 0–46.4).
+
+## Validación del modelo regenerado con palmitato (11-dic-2026)
+
+El modelo tiene 4487 reacciones, 2763 metabolitos y 1777 genes. Resultados en `validacion/resultados_v3/`.
+
+**Pasan sin parches:**
+- A1–A3, incluido `EX_hdca[e]`.
+- B1–B3.
+- C1: 26.0 ATP por glucosa con O₂.
+- C2: 2.29 ATP por glucosa sin O₂.
+- C3: **88.0 ATP por palmitato** (corregido).
+- C4, D1, D4–D6 y F1.
+- No hay ciclos nuevos de ATP gratis.
+
+**Falla D2:** al quitar la metionina, la insulina se vuelve imposible. El modelo perdió los intercambios de **cisteína** (`EX_cys_L[e]`) y **glicina** (`EX_gly[e]`). Sin cisteína externa, las 6 cisteínas de la insulina salen de la metionina por transulfuración (`METAT` → `CYSTS` → `CYSTGL`). La bioquímica es correcta; el problema es el medio.
+
+Con los dos intercambios simulados, D2 pasa: sin Met o Trp la insulina sigue siendo posible, y F1 da ATP 35.24.
+
+**Corrección definitiva.** Es la tercera vez que XomicsToModel elimina un intercambio del medio: arginina, palmitato, y ahora cisteína y glicina. Por eso se agregaron a `activeReactions` los **50 intercambios del medio M199** de una vez (tipo `Culture medium (M199)`). El script ahora simula cualquier intercambio del medio faltante y lo reporta en `parches_simulados.txt`.
+
+**Criterio para cerrar:** regenerar una vez más y verificar que `parches_simulados.txt` salga vacío y que D2 pase sin parches.
