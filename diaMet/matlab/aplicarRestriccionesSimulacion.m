@@ -17,9 +17,10 @@ function [model, atpMax] = aplicarRestriccionesSimulacion(model, carpetaValidaci
 % Krebs y ATP sintasa en cero (prototipo en Python, 17-dic-2026).
 
 if nargin < 3, fraccionATP = 0; end
-medio  = readtable(fullfile(carpetaValidacion, 'medio_M199.csv'), 'TextType', 'string');
-restr  = readtable(fullfile(carpetaValidacion, 'restricciones_simulacion.csv'), 'TextType', 'string');
-secret = readtable(fullfile(carpetaValidacion, 'secrecion_permitida.csv'), 'TextType', 'string');
+opts = {'Delimiter', ',', 'ReadVariableNames', true, 'VariableNamingRule', 'preserve', 'TextType', 'string'};
+medio  = readtable(fullfile(carpetaValidacion, 'medio_M199.csv'), opts{:});
+restr  = readtable(fullfile(carpetaValidacion, 'restricciones_simulacion.csv'), opts{:});
+secret = readtable(fullfile(carpetaValidacion, 'secrecion_permitida.csv'), opts{:});
 
 % 0. Demanda de ATP citosolico (no existe en el modelo consenso)
 if ~ismember('DM_atp_c_', model.rxns)

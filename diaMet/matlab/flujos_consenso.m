@@ -54,7 +54,8 @@ pesosExplicitos = true;
 
 modeloFile  = fullfile(projectDir, 'resultados', 'modeloConsenso', 'islote_consenso.mat');
 exprDir     = fullfile(projectDir, 'resultados', 'transcriptomicData');
-etiquetas   = readtable(fullfile(projectDir, 'resultados', 'modelosFluxMed', 'modelos_x_condicion.csv'), 'TextType', 'string');
+etiquetas   = readtable(fullfile(projectDir, 'resultados', 'modelosFluxMed', 'modelos_x_condicion.csv'), ...
+    'Delimiter', ',', 'ReadVariableNames', true, 'VariableNamingRule', 'preserve', 'TextType', 'string');
 carpetaVal  = fullfile(repoDir, 'validacion', 'resultados_final');
 outDir      = fullfile(projectDir, 'resultados', 'flujosConsenso', sprintf('%s_atp%02d', escenario, round(100 * fraccionATP)));
 if ~exist(outDir, 'dir'), mkdir(outDir); end
